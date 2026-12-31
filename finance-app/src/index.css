@@ -1,0 +1,213 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --font: 'Anek Latin Variable', 'Anek Tamil Variable', 'Anek Devanagari Variable', system-ui, sans-serif;
+
+  --background: #141217;
+  --foreground: #f3eef0;
+  --card: #1d1a21;
+  --card-foreground: #f3eef0;
+  --primary: #4a63cf;
+  --primary-foreground: #ffffff;
+  --muted: #28232e;
+  --muted-foreground: #b3a9af;
+  --border: rgba(255, 255, 255, 0.09);
+  --input: #1d1a21;
+  --ring: #3b3542;
+  --accent: #9db4ff;
+  --accent-foreground: #ffffff;
+  --accent-hover: #28232e;
+
+  /* Accessibility settings */
+  --base-font-size: 0.875rem;
+  --animation-speed: 0.3s;
+}
+
+[data-theme="light"] {
+  --background: #f4f0f2;
+  --foreground: #221a1e;
+  --card: #ffffff;
+  --card-foreground: #221a1e;
+  --primary: #1f3a8a;
+  --muted: #ebe5e8;
+  --muted-foreground: #645960;
+  --border: rgba(60, 20, 35, 0.14);
+  --input: #ffffff;
+  --ring: #d3c8cd;
+  --accent: #1f3a8a;
+  --accent-hover: #ebe5e8;
+}
+
+/* Until the script has set the theme */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) { --background: #f4f0f2; --foreground: #221a1e; }
+}
+
+/* Other names for the same colours, used around the site. They follow the theme and high contrast. */
+:root,
+[data-theme] {
+  --fintrack-sidebar-bg: var(--card);
+  --fintrack-bg-deep: var(--background);
+  --fintrack-card-bg: var(--card);
+  --fintrack-card-elevated: var(--card);
+  --fintrack-accent: var(--accent);
+  --fintrack-accent-glow: color-mix(in srgb, var(--accent) 14%, transparent);
+  --fintrack-text: var(--foreground);
+  --fintrack-text-primary: var(--foreground);
+  --fintrack-text-secondary: var(--muted-foreground);
+  --fintrack-border: var(--border);
+  --fintrack-border-subtle: var(--border);
+
+  --primary-color: var(--accent);
+  --text: var(--foreground);
+  --text-color: var(--foreground);
+  --text-secondary: var(--muted-foreground);
+  --border-color: var(--border);
+  --bg-card: var(--card);
+  --card-bg: var(--card);
+  --bg-secondary: var(--muted);
+  --input-bg: var(--input);
+  --glass-bg: var(--card);
+  --primary-rgb: 31, 58, 138;
+  --success-color: var(--good);
+  --danger-color: var(--bad);
+
+  --field-border: color-mix(in srgb, var(--foreground) 45%, transparent);
+
+  /* Behind white text, in both themes */
+  --button: #3650bd;
+  --button-hover: #2c43a3;
+
+  /* The account book: red cloth, thread, turmeric, and the double red line in the margin */
+  --cover: #641428;
+  --cover-deep: #4b0d1c;
+  --thread: #f0b429;
+  --cloth: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.07) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 3px), var(--cover);
+  --turmeric: #e8b031;
+  --on-turmeric: #2e0a13;
+  --rule: rgba(239, 127, 147, 0.42);
+
+  --good: #58c78e;
+  --bad: #ff8f74;
+  --warn: #e9a23b;
+}
+
+[data-theme="light"] {
+  --button: #1f3a8a;
+  --button-hover: #172c6b;
+  --cover: #7d1a2e;
+  --cover-deep: #641225;
+  --turmeric: #f4bd3a;
+  --rule: rgba(176, 48, 73, 0.38);
+  --good: #15794a;
+  --bad: #bb3410;
+  --warn: #96590a;
+}
+
+/* High Contrast Mode Overrides */
+[data-high-contrast="true"] {
+  --background: #000000 !important;
+  --foreground: #FFFFFF !important;
+  --card: #000000 !important;
+  --card-foreground: #FFFFFF !important;
+  --primary: #FFFFFF !important;
+  --primary-foreground: #000000 !important;
+  --muted: #1a1a1a !important;
+  --muted-foreground: #FFFFFF !important;
+  --border: #FFFFFF !important;
+  --input: #000000 !important;
+  --ring: #FFFFFF !important;
+}
+
+[data-theme="light"][data-high-contrast="true"] {
+  --background: #FFFFFF !important;
+  --foreground: #000000 !important;
+  --card: #FFFFFF !important;
+  --card-foreground: #000000 !important;
+  --primary: #000000 !important;
+  --primary-foreground: #FFFFFF !important;
+  --muted: #E5E5E5 !important;
+  --muted-foreground: #000000 !important;
+  --border: #000000 !important;
+  --input: #FFFFFF !important;
+  --ring: #000000 !important;
+}
+
+/* Reduce Motion Overrides */
+[data-reduce-motion="true"] *,
+[data-reduce-motion="true"] *::before,
+[data-reduce-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  font-size: var(--base-font-size);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--background);
+  color: var(--foreground);
+  /* font-size is inherited from html */
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+/* Mobile viewport fix */
+@media (max-width: 768px) {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    /* Use base font size on mobile too, but can be scaled via settings */
+    font-size: var(--base-font-size);
+  }
+}
+
+/* Accessibility Focus Outlines */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Private Mode: amounts are blurred until pointed at or tapped */
+.private-mode :is(.amount, .balance, .stat-value, .transaction-amount, .total-value, .card-balance, .stat-tile-value, .list-row-amount, .record-amount, .private) {
+  filter: blur(10px);
+  transition: filter 0.3s ease;
+  user-select: none;
+}
+
+.private-mode :is(.amount, .balance, .stat-value, .transaction-amount, .total-value, .card-balance, .stat-tile-value, .list-row-amount, .record-amount, .private):is(:hover, :active, :focus) {
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

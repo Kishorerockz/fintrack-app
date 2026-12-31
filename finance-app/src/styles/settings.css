@@ -1,0 +1,47 @@
+/* Settings: one list of rows in groups, with a search */
+.settings-search { position: relative; max-width: 960px; margin-bottom: 20px; }
+.settings-search i { position: absolute; top: 50%; left: 14px; transform: translateY(-50%); color: var(--muted-foreground); }
+.settings-search input { width: 100%; padding: 12px 14px 12px 42px; border: 1px solid var(--field-border); border-radius: 4px; background: var(--card); color: var(--foreground); font: inherit; }
+
+.settings-columns { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 32px; max-width: 960px; }
+.settings-index { position: sticky; top: 84px; align-self: start; display: grid; gap: 2px; }
+.settings-index button { display: flex; align-items: center; gap: 12px; padding: 9px 10px; border: 0; border-radius: 4px; background: none; color: var(--muted-foreground); font: inherit; font-weight: 500; text-align: left; cursor: pointer; }
+.settings-index button:hover { background: var(--hover); color: var(--foreground); }
+.settings-index i { width: 20px; text-align: center; }
+
+.settings-group { scroll-margin-top: 84px; margin-bottom: 28px; }
+.dashboard-layout .settings-group h2 { margin: 0 0 8px; font-size: 1.3rem; font-weight: 700; font-stretch: 85%; color: var(--foreground); }
+.dashboard-layout .settings-group .panel { margin: 0; padding: 0; overflow: hidden; }
+
+.setting { display: flex; align-items: center; justify-content: space-between; gap: 10px 20px; width: 100%; min-height: 60px; padding: 12px 18px; border: 0; background: none; color: var(--foreground); font: inherit; text-align: left; }
+.setting + .setting { border-top: 1px solid var(--border); }
+:is(label, button).setting { cursor: pointer; }
+:is(label, button).setting:hover { background: var(--hover); }
+.setting > :first-child { flex: 1; min-width: 0; }
+.setting :is(strong, label) { font-size: 1rem; font-weight: 500; }
+.setting p, .setting small { display: block; margin: 2px 0 0; color: var(--muted-foreground); font-size: 0.95rem; line-height: 1.4; }
+.setting > i { color: var(--muted-foreground); font-size: 0.85rem; }
+.setting.danger strong { color: var(--bad); }
+.setting select { flex: 0 1 auto; max-width: 240px; padding: 8px 10px; border: 1px solid var(--field-border); border-radius: 4px; background: var(--card); color: var(--foreground); font: inherit; text-overflow: ellipsis; }
+.setting-buttons { display: flex; gap: 8px; }
+
+.switch { appearance: none; position: relative; flex: none; width: 46px; height: 26px; margin: 0; border-radius: 13px; background: color-mix(in srgb, var(--foreground) 45%, var(--card)); cursor: pointer; transition: background 0.18s; }
+.switch::before { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform 0.18s; }
+.switch:checked { background: var(--button); }
+.switch:checked::before { transform: translateX(20px); }
+
+.category-list form { display: flex; gap: 8px; margin-bottom: 20px; }
+.category-list input { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid var(--field-border); border-radius: 4px; background: var(--card); color: var(--foreground); font: inherit; }
+.dashboard-layout .category-list h3 { margin: 16px 0 4px; font-size: 1rem; font-weight: 600; }
+.category-list ul { margin: 0; padding: 0; list-style: none; }
+.category-list li { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+
+@media (max-width: 768px) {
+    .settings-columns { grid-template-columns: minmax(0, 1fr); }
+    .settings-index { display: none; }
+    .settings-group { scroll-margin-top: 72px; }
+    .setting { padding: 12px 14px; }
+    .setting:has(> .segmented) { flex-wrap: wrap; }
+    .setting:has(> .segmented) > :first-child { min-width: 84px; }
+    .setting select { max-width: 48%; }
+}

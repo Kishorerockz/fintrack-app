@@ -1,0 +1,66 @@
+# Logs
+logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.db
+
+# Flask
+instance/
+.webassets-cache
+
+# Others
+.env
+.env.local
+static/
+dev-dist/
+
+# FinTrack Specific Local Files
+*.db
+*.log
+backend.log
+debug_server.log
+debug_server2.log
+server_log.txt
+debug_dashboard.txt
+build_error.txt
+finance.db
+finance_app.db
+fintrack.db
+database.db
+dist/
+dev-dist/
+node_modules/
+__pycache__/
+.pytest_cache/
+instance/

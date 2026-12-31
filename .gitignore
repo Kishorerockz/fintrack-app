@@ -1,0 +1,25 @@
+# Local database
+finance.db
+finance-app/finance.db
+
+# Environment variables
+.env
+*/.env
+
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Logs
+*.log
+logs/
+*/logs/
+
+# Python
+__pycache__/
+*/__pycache__/
+*.py[cod]
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,130 @@
+.sto-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: sto-fade-in 0.2s ease;
+}
+
+@keyframes sto-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.sto-card {
+  background: var(--card, #1a1d2e);
+  border: 1px solid var(--border, rgba(255,255,255,0.1));
+  border-radius: 20px;
+  padding: 36px 32px;
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+  animation: sto-slide-up 0.25s ease;
+}
+
+@keyframes sto-slide-up {
+  from { transform: translateY(24px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* Countdown ring */
+.sto-icon-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.sto-ring {
+  width: 80px;
+  height: 80px;
+  transform: rotate(-90deg);
+}
+
+.sto-ring-bg {
+  fill: none;
+  stroke: var(--border, rgba(255,255,255,0.1));
+  stroke-width: 4;
+}
+
+.sto-ring-fill {
+  fill: none;
+  stroke: #f59e0b;
+  stroke-width: 4;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s linear;
+}
+
+.sto-seconds {
+  position: absolute;
+  font-size: 22px;
+  font-weight: 700;
+  color: #f59e0b;
+  line-height: 1;
+}
+
+.sto-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--foreground, #fff);
+}
+
+.sto-desc {
+  margin: 0 0 28px;
+  font-size: 13.5px;
+  color: var(--muted-foreground, rgba(255,255,255,0.55));
+  line-height: 1.5;
+}
+
+.sto-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.sto-btn-logout,
+.sto-btn-stay {
+  flex: 1;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: opacity 0.15s, transform 0.1s;
+}
+
+.sto-btn-logout:active,
+.sto-btn-stay:active {
+  transform: scale(0.97);
+}
+
+.sto-btn-logout {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.sto-btn-logout:hover {
+  background: rgba(239, 68, 68, 0.25);
+}
+
+.sto-btn-stay {
+  background: var(--primary, var(--button));
+  color: #fff;
+}
+
+.sto-btn-stay:hover {
+  opacity: 0.88;
+}

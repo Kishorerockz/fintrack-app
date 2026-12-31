@@ -1,0 +1,53 @@
+.public-page { display: flex; flex-direction: column; min-height: 100vh; background: var(--background); color: var(--foreground); }
+.public-page :is(header, main, footer) { width: 100%; max-width: 720px; margin: 0 auto; padding: 24px; }
+/* The cover, with its thread */
+.public-page header { max-width: none; padding: 16px max(24px, calc((100% - 672px) / 2)) 20px; background: linear-gradient(90deg, var(--thread) 60%, transparent 0) left calc(100% - 7px) / 10px 2px repeat-x, var(--cover); }
+.public-page main { flex: 1; line-height: 1.7; font-size: 1rem; }
+.public-page a { color: var(--accent); }
+.public-page .public-page-logo { display: inline-flex; align-items: center; gap: 10px; font-size: 1.6rem; font-weight: 700; font-stretch: 85%; color: #fff; text-decoration: none; }
+.public-page h1 { margin: 0 0 16px; font-size: 2.8rem; font-weight: 700; font-stretch: 78%; line-height: 1.05; }
+.public-page h2 { margin: 28px 0 8px; font-size: 1.5rem; font-weight: 700; font-stretch: 85%; }
+.public-page p { margin: 0 0 12px; }
+.public-page ul { margin: 0; padding-left: 20px; }
+.public-page li { margin-bottom: 8px; }
+.public-page .public-page-hint { font-size: 0.9rem; color: var(--muted-foreground); }
+
+.public-page label { display: block; margin: 16px 0 6px; font-weight: 600; }
+
+.public-page :is(input, textarea) {
+    width: 100%;
+    margin: 0 0 8px;
+    padding: 12px;
+    border: 1px solid var(--ring);
+    border-radius: 4px;
+    background: var(--card);
+    color: var(--foreground);
+    font: inherit;
+}
+
+.public-page .public-page-button {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 11px 20px;
+    border: 0;
+    border-radius: 4px;
+    background: var(--button);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.public-page-button:disabled { opacity: 0.6; cursor: default; }
+.public-page [role="status"] { margin-top: 16px; font-weight: 600; }
+.public-page .good { color: var(--good); }
+.public-page .bad { color: var(--bad); }
+.public-page footer { display: flex; flex-wrap: wrap; gap: 20px; border-top: 1px solid var(--border); }
+
+.public-page .segmented { margin: 20px 0 12px; }
+.public-page .public-page-button + .public-page-hint { margin-top: 16px; }
+.public-page-steps { margin: 0 0 20px; padding-left: 24px; }
+.public-page-qr { display: flex; align-items: center; gap: 16px; margin: 0 0 20px; }
+.public-page-qr img { background: #fff; border-radius: 8px; }
+.public-page-qr figcaption { max-width: 220px; }

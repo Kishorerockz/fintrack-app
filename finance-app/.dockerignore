@@ -1,0 +1,30 @@
+# Development / build artifacts
+node_modules
+__pycache__
+*.pyc
+*.pyo
+*.db
+logs/
+*.log
+
+# Version control
+.git
+.github
+
+# IDE / OS
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# Test caches
+.pytest_cache
+
+# Docker (avoid recursive copy)
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Misc development files
+*.md
+test_output.txt

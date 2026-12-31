@@ -1,0 +1,5 @@
+/* Anek: one typeface drawn for Latin, Tamil and Devanagari, so the site looks the same in every language.
+   The browser only downloads the scripts that are on the page. */
+@import '@fontsource-variable/anek-latin/wdth.css'; /* Headings and big figures use its narrow width */
+@import '@fontsource-variable/anek-tamil';
+@import '@fontsource-variable/anek-devanagari';

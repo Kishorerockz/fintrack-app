@@ -1,0 +1,96 @@
+/* AI Insights. Colours come from index.css, so light, dark and high contrast all work. */
+.container { display: flex; flex-direction: column; gap: 20px; max-width: 880px; }
+
+/* Shared by every box on the page */
+.chatArea, .inputBox, .suggestedActions, .insightsPanel, .auditPanel, .quickSection {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--card);
+    padding: 20px;
+}
+
+.container :is(h3, h4) { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 1.1rem; font-weight: 600; color: var(--foreground); }
+.container :is(h3, h4) i { color: var(--muted-foreground) !important; }
+
+/* Questions to start with */
+.quickSection { padding: 20px 8px 8px; }
+.quickSection h3 { margin: 0 12px 4px; }
+.quickGrid { display: grid; }
+.quickBtn { display: flex; align-items: center; gap: 14px; padding: 13px 12px; border: 0; border-radius: 4px; background: none; color: var(--foreground); font: inherit; font-weight: 500; text-align: left; cursor: pointer; }
+.quickBtn i { width: 20px; color: var(--accent); text-align: center; }
+.quickBtn:hover { background: var(--hover); }
+
+/* Chat */
+.chatArea { display: flex; flex-direction: column; gap: 16px; max-height: 520px; overflow-y: auto; }
+.bubble { display: flex; gap: 10px; max-width: 85%; }
+.bubble.user { flex-direction: row-reverse; align-self: flex-end; }
+.bubble.assistant { align-self: flex-start; }
+.avatar { display: grid; place-items: center; flex-shrink: 0; width: 34px; height: 34px; border-radius: 4px; background: var(--button); }
+.bubbleContent { padding: 12px 16px; border-radius: 4px; line-height: 1.6; color: var(--foreground); }
+.bubble.user .bubbleContent { background: var(--button); color: #fff; border-top-right-radius: 4px; }
+.bubble.assistant .bubbleContent { background: var(--track); border-top-left-radius: 4px; white-space: pre-wrap; }
+.roleLabel { display: block; margin-bottom: 2px; font-size: 0.9rem; font-weight: 600; }
+
+.typingDots { display: flex; align-items: center; gap: 5px; }
+.typingDots span { width: 8px; height: 8px; border-radius: 50%; background: var(--muted-foreground); animation: dot 1.4s ease-in-out infinite both; }
+.typingDots span:nth-child(2) { animation-delay: 0.16s; }
+.typingDots span:nth-child(3) { animation-delay: 0.32s; }
+@keyframes dot { 0%, 80%, 100% { opacity: 0.3; } 40% { opacity: 1; } }
+
+.clearBtn { align-self: flex-end; display: flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 4px; background: var(--card); color: var(--foreground); font: inherit; font-weight: 500; cursor: pointer; }
+
+/* Question box */
+.inputBox { display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+.inputBox:focus-within { border-color: var(--accent); }
+.textarea { width: 100%; min-height: 64px; max-height: 180px; padding: 0; border: 0; background: none; color: var(--foreground); font: inherit; line-height: 1.6; resize: none; }
+.inputBox .textarea:is(:focus, :focus-visible) { outline: none; box-shadow: none; } /* The box around it shows the focus */
+.textarea::placeholder { color: var(--muted-foreground); }
+.inputActions { display: flex; justify-content: flex-end; }
+.sendBtn { display: flex; align-items: center; gap: 8px; padding: 10px 18px; border: 0; border-radius: 4px; background: var(--button); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.sendBtn:hover:not(:disabled) { background: var(--button-hover); }
+.sendBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+.spinner { width: 16px; height: 16px; border: 2px solid rgba(255, 255, 255, 0.3); border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.infoFooter { display: flex; align-items: baseline; justify-content: center; gap: 8px; color: var(--muted-foreground); font-size: 0.95rem; }
+
+/* Suggested pages */
+.actionChips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 8px 14px; border: 1px solid var(--border); border-radius: 4px; background: none; color: var(--foreground); font: inherit; font-weight: 500; cursor: pointer; }
+.chip:hover { background: var(--hover); }
+
+/* Figures behind the answer */
+.insightsGrid { display: grid; }
+.insightCard { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 10px 0; }
+.insightCard + .insightCard { border-top: 1px solid var(--border); }
+.insightLabel { color: var(--muted-foreground); }
+.insightVal { font-weight: 600; }
+.insightVal.success { color: var(--good); }
+.insightVal.warning, .insightAlert { color: var(--warn); }
+.insightVal.danger { color: var(--bad); }
+
+/* Monthly check-up */
+.auditPanel { display: grid; gap: 24px; }
+.auditPanel :is(h3, h4) { margin-bottom: 6px; }
+.auditHeader { display: flex; align-items: center; gap: 20px; }
+.scoreCircle { position: relative; flex: 0 0 80px; width: 80px; height: 80px; }
+.circularChart { display: block; width: 80px; height: 80px; }
+.circleBg { fill: none; stroke: var(--track); stroke-width: 3; }
+.circle { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+.scoreText { position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.3rem; font-weight: 700; }
+.auditSummary { margin: 0; color: var(--muted-foreground); line-height: 1.6; }
+.auditGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.auditSection ul { margin: 0; padding-left: 20px; line-height: 1.6; }
+.recItem { padding: 12px 0; }
+.recItem + .recItem { border-top: 1px solid var(--border); }
+.recItem p { margin: 0; color: var(--muted-foreground); }
+.priority { float: right; margin-left: 12px; color: var(--muted-foreground); font-size: 0.95rem; }
+.priority.high { color: var(--bad); }
+.priority.medium { color: var(--warn); }
+.subItem { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; }
+.subItem + .subItem { border-top: 1px solid var(--border); }
+.subReason { color: var(--muted-foreground); text-align: right; }
+
+@media (max-width: 768px) {
+    .bubble { max-width: 95%; }
+    .auditGrid { grid-template-columns: 1fr; }
+}

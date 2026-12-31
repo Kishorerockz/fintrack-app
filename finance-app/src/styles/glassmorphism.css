@@ -1,0 +1,12 @@
+/* GLASSMORPHISM UTILITY - REPLACED WITH SOLID STYLES */
+
+/* Dark mode adjustment */
+
+/* Specific elements */
+.card,
+.pwa-install-prompt {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: var(--card) !important;
+    border: 1px solid var(--border);
+}

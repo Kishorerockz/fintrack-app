@@ -1,0 +1,21 @@
+# Render's free plan puts the site to sleep when nobody visits it, and a sleeping site can't send phone
+# notifications. This opens it three times a day: about 9 am, 1:30 pm and 6 pm in India.
+name: Send phone notifications
+
+on:
+  schedule:
+    - cron: '37 3 * * *'
+    - cron: '7 8 * * *'
+    - cron: '37 12 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  wake:
+    if: github.repository == 'Phoenix-Fintrack/Fintrack' # Only where the live site is hosted from
+    runs-on: ubuntu-latest
+    env:
+      SITE: https://getfintrack.tech
+    steps:
+      - run: curl -fsS --retry 5 --retry-all-errors --retry-delay 15 --max-time 90 "$SITE/api/health"

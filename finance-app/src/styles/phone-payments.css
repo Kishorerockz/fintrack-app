@@ -1,0 +1,24 @@
+.phone-layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--gap); align-items: start; }
+.phone-side { display: grid; gap: var(--gap); }
+.phone-layout .panel { margin: 0; }
+.phone-layout h2 { margin: 0 0 8px; }
+.phone-layout p { max-width: 65ch; margin: 0 0 16px; }
+.phone-status { display: flex; align-items: baseline; gap: 10px; padding: 12px 14px; background: var(--hover); }
+.phone-status .fa-circle-check { color: var(--good); }
+.phone-link { margin-bottom: 16px; }
+.phone-link label { display: block; margin-bottom: 6px; font-weight: 600; }
+.phone-link div { display: flex; gap: 8px; }
+.phone-link input { flex: 1; min-width: 0; }
+.phone-link small { display: block; margin-top: 6px; color: var(--muted-foreground); }
+.phone-link input, .phone-side textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 4px; background: var(--background); color: var(--foreground); font: inherit; }
+.phone-side textarea { margin-bottom: 12px; resize: vertical; }
+.phone-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+.phone-layout .segmented { width: fit-content; }
+.phone-steps { margin: 16px 0; padding-left: 22px; }
+.phone-steps li { margin-bottom: 12px; padding-left: 4px; line-height: 1.5; }
+.phone-steps button { margin-left: 6px; padding: 2px 8px; border: 1px dashed var(--border); border-radius: 4px; background: var(--hover); color: var(--foreground); cursor: pointer; }
+.phone-layout .phone-hint { margin: 0; color: var(--muted-foreground); font-size: 0.9rem; }
+
+@media (max-width: 1000px) {
+    .phone-layout { grid-template-columns: minmax(0, 1fr); }
+}

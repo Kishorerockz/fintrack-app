@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: fintrack-fullstack
+    env: python
+    region: oregon
+    plan: free
+    branch: main
+    rootDir: finance-app
+    buildCommand: bash build.sh
+    startCommand: gunicorn app_api:app --bind 0.0.0.0:$PORT --workers 2 --timeout 60
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: SESSION_COOKIE_SECURE
+        value: "True"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_ORIGINS
+        sync: false # Set this to your *.onrender.com URL in the dashboard
+      - key: DATABASE_URL # Use Supabase for persistence
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: RESEND_API_KEY # Sends the emails. Free Render services can't use SMTP.
+        sync: false
+      - key: BREVO_API_KEY # Instead of Resend, when the domain's DNS can't be changed
+        sync: false
