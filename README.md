@@ -123,4 +123,4 @@ For security problems, please follow [SECURITY.md](finance-app/SECURITY.md) inst
 
 ## License
 
-[MIT](LICENSE). Made by Team-DEXTR.
+[MIT](LICENSE). Created and maintained by [Kishore S](https://github.com/Kishorerockz).
